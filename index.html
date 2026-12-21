@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>冷たい夏 ― 谷の割付状 第二話</title>
-<meta name="description" content="天保四年、冷たい夏が谷をおそう。名主清兵衛は願書を書く決心をする。谷の割付状 第二話コミック">
-<meta property="og:title" content="冷たい夏 ― 谷の割付状 第二話">
-<meta property="og:description" content="天保四年、冷たい夏が谷をおそう。名主清兵衛は願書を書く決心をする。谷の割付状 第二話コミック">
+<title>割付状の届く日 ― 谷の割付状 第一話</title>
+<meta name="description" content="天保三年の秋、名主清兵衛のもとに年貢の割付状が届く。谷の割付状 第一話コミック">
+<meta property="og:title" content="割付状の届く日 ― 谷の割付状 第一話">
+<meta property="og:description" content="天保三年の秋、名主清兵衛のもとに年貢の割付状が届く。谷の割付状 第一話コミック">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://yoshi0213saku-spec.github.io/komic_waritsuke2/">
-<meta property="og:image" content="https://yoshi0213saku-spec.github.io/komic_waritsuke2/images/p1-1.jpg">
+<meta property="og:url" content="https://yoshi0213saku-spec.github.io/komic_waritsuke1/">
+<meta property="og:image" content="https://yoshi0213saku-spec.github.io/komic_waritsuke1/images/p1-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
@@ -91,8 +91,8 @@ button{font:inherit;min-height:44px;border-radius:10px;cursor:pointer;border:0}
 <div id="start">
   <div class="in">
     <img src="images/p1-1.jpg" alt="表紙">
-    <p class="ser">谷の割付状　第二話</p>
-    <h1>冷たい夏</h1>
+    <p class="ser">谷の割付状　第一話</p>
+    <h1>割付状の届く日</h1>
     <p>音声に合わせて、ページが自動でめくれます。</p>
     <button class="go" id="go">▶ 聞きながら読む</button>
     <button class="quiet" id="read">音声なしで読む</button>
@@ -103,16 +103,16 @@ button{font:inherit;min-height:44px;border-radius:10px;cursor:pointer;border:0}
 
 <div id="eps" hidden role="dialog" aria-modal="true" aria-labelledby="epsh">
   <div class="in">
-    <p class="end">第二話　おわり</p>
+    <p class="end">第一話　おわり</p>
     <h2 id="epsh">つづけて読む</h2>
-    <p class="next soon" tabindex="-1">第三話「御影への道」は　ただいま準備中です</p>
-    <nav class="list" aria-label="谷の割付状　全五話"><a href="https://yoshi0213saku-spec.github.io/komic_waritsuke1/"><small>第一話</small>割付状の届く日</a><a href="https://yoshi0213saku-spec.github.io/komic_waritsuke2/" aria-current="page"><small>第二話</small>冷たい夏</a><span class="soonep"><small>第三話</small>御影への道</span><span class="soonep"><small>第四話</small>峠をこえる炭</span><span class="soonep"><small>第五話</small>廻り舞台</span></nav>
+    <a class="next" href="https://yoshi0213saku-spec.github.io/komic_waritsuke2/">次の話へ　第二話「冷たい夏」 ▶</a>
+    <nav class="list" aria-label="谷の割付状　全五話"><a href="https://yoshi0213saku-spec.github.io/komic_waritsuke1/" aria-current="page"><small>第一話</small>割付状の届く日</a><a href="https://yoshi0213saku-spec.github.io/komic_waritsuke2/"><small>第二話</small>冷たい夏</a><span class="soonep"><small>第三話</small>御影への道</span><span class="soonep"><small>第四話</small>峠をこえる炭</span><span class="soonep"><small>第五話</small>廻り舞台</span></nav>
     <div class="sub"><button id="again">もう一度はじめから</button><a href="https://yoshi0213saku-spec.github.io/komic_hondana/wari.html">本棚にもどす</a></div>
   </div>
 </div>
 <div id="stage"></div>
 <div class="bar">
-  <div id="ttl">谷の割付状　第二話　冷たい夏</div>
+  <div id="ttl">谷の割付状　第一話　割付状の届く日</div>
   <a class="shelf" href="https://yoshi0213saku-spec.github.io/komic_hondana/wari.html" aria-label="本棚にもどす">‹ 本棚</a>
   <button class="arr" id="prev" aria-label="左のページへ">◀</button>
   <span id="count"></span>
@@ -132,7 +132,7 @@ const seq=[],seqW=[],seqPg=[],audio={};
 for(let i=1;i<=PAGES;i++){seq.push(`images/p${i}-1.jpg`,`images/p${i}-2.jpg`);seqW.push(`images/p${i}-1w.jpg`,`images/p${i}-2w.jpg`);seqPg.push(i,i);audio[i]=`audio/page${i}.mp3`}
 
 // 縦持ち（1ページずつ表示）のとき、音声のどこまで進んだら右半分→左半分へめくるか（0.5＝半分）
-const HALF={1:.67,2:.57,3:.39,4:.31,5:.68};
+const HALF={1:.5,2:.5,3:.5,4:.5,5:.5};
 
 const $=s=>document.querySelector(s);
 const rtl=true; // 右開き
